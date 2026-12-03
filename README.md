@@ -60,7 +60,12 @@ One row per student response, with a header row. Typical columns:
 |---|---|---|---|---|---|---|
 
 * Title rows above the header, several sheets, merged faculty cells (blank = same as above row) and header rows repeated on every PDF page are handled.
-* Ratings can be numbers (`4`, `4.5`, `4/5`, scale 1-5 or 1-10) or words (`Excellent`, `Good`, `Average`, `Poor`...). All are converted to a 5-point scale.
+* **Summary reports** (one row per faculty/subject/division holding *average* scores, plus a "Filled By" count, like the DSCE
+  portal report) are supported: the app detects the respondents column and weights averages by it. Such files contain no
+  individual answers or comments, so rating spread and sentiment analysis are not available for them. Put the faculty name in
+  a column (see `converted_DSCE_4th_Sem_Feedback_2024-25.pdf` for the layout) - names that only appear in a banner row above the
+  table are not detected.
+* Ratings can be numbers (`4`, `4.5`, `4/5`, scale 1-5 or 1-10) or words (`Excellent`, `Good`, `Average`, `Poor`...). All are converted to a **10-point scale** (a 1-5 file is doubled; results are always shown out of 10).
 * PDFs must be **text-based** (selectable text). Scanned images need OCR, which is not included - export Excel from the portal instead.
 * If several sheets/files have different columns, the biggest table is used and the others are listed as skipped.
 
@@ -74,7 +79,7 @@ One row per student response, with a header row. Typical columns:
 | Theme detection | Regex keyword lexicon (12 themes) | Finds topics such as clarity, pace, labs, punctuality; each comment is split into clauses so "great labs but too fast" scores the two parts separately |
 | Recommendation engine | IF-THEN rules (R1-R9) | Uses rating averages, negative-comment share and negative themes; each suggestion lists the rule that triggered it |
 
-All thresholds are named constants at the top of `app.py` (e.g. `WEAK_MAX = 3.5`, `NEG_SHARE_HIGH = 0.30`), so
+All thresholds are named constants at the top of `app.py` (e.g. `WEAK_MAX = 7.0`, `NEG_SHARE_HIGH = 0.30`), so
 they are easy to explain and change.
 
 ## Limitations (mention these in your viva)

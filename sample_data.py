@@ -30,7 +30,7 @@ PARAMS = [
 ]
 RATING_COLS = PARAMS + ["Overall Rating"]
 
-# base = typical rating (1-5) for each parameter in PARAMS order
+# base = typical rating (1-5, doubled to a 1-10 scale when the data is generated) for each parameter in PARAMS order
 # pos / neg = themes this (fictional) teacher tends to be praised / criticised for
 FACULTY = [
     dict(name="Dr. Ananya Sharma", subject="AI in Cybersecurity", n=38,
@@ -131,7 +131,7 @@ EMPTY = ["", "NA", "-", "No comments"]
 
 
 def _clip(x: float) -> int:
-    return max(1, min(5, int(round(x))))
+    return max(1, min(10, int(round(x))))
 
 
 def _lower_first(s: str) -> str:
@@ -173,8 +173,8 @@ def make_dataframe(seed: int = SEED) -> pd.DataFrame:
         students = rng.sample(range(1, 61), fac["n"])
         for sid in students:
             mood = rng.gauss(0, 0.7)
-            ratings = [_clip(b + 0.8 * mood + rng.gauss(0, 0.55)) for b in fac["base"]]
-            overall = _clip(sum(ratings) / len(ratings) + rng.gauss(0, 0.3))
+            ratings = [_clip(2 * (b + 0.8 * mood + rng.gauss(0, 0.55))) for b in fac["base"]]
+            overall = _clip(sum(ratings) / len(ratings) + rng.gauss(0, 0.6))
             rows.append([f"STU-{sid:03d}", "VII", fac["name"], fac["subject"],
                          *ratings, overall, _comment(rng, fac, mood)])
     cols = ["Student ID", "Semester", "Faculty Name", "Subject", *RATING_COLS, "Comments"]
